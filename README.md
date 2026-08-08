@@ -51,7 +51,11 @@ Antes de começar, você vai precisar ter instalado na sua máquina:
 ### 1. Clone o repositório
 
 ```sh
+<<<<<<< HEAD
 git clone https://github.com/seu-usuario/QRCodeGenerator.git
+=======
+git clone https://github.com/Am4raIl/QRCodeGenerator.git
+>>>>>>> 179321ebedb4125409b9021f3b50a83f4438b64e
 cd QRCodeGenerator
 ```
 
@@ -142,6 +146,7 @@ QRCodeGenerator/
 
 ---
 
+<<<<<<< HEAD
 ## 🧪 Testes
 
 O projeto usa [Jest](https://jestjs.io) junto com o preset oficial do React Native.
@@ -159,6 +164,8 @@ npm test -- --watch
 ```
 
 ---
+=======
+>>>>>>> 179321ebedb4125409b9021f3b50a83f4438b64e
 
 ## 📄 Licença
 
@@ -167,5 +174,9 @@ Este projeto está sob a licença **MIT**. Veja o arquivo `LICENSE` para mais de
 ---
 
 <p align="center">
+<<<<<<< HEAD
   Desenvolvido com 💜 usando React Native
+=======
+  Desenvolvido por Felipe usando React Native
+>>>>>>> 179321ebedb4125409b9021f3b50a83f4438b64e
 </p>
