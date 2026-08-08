@@ -20,7 +20,7 @@ Digite um texto ou link e veja o QR Code sendo gerado instantaneamente na tela. 
 ## 🛠️ Tecnologias
 
 | Tecnologia | Versão | Uso |
-|------------|--------|-----|
+|---|---|---|
 | [React Native](https://reactnative.dev) | 0.86.2 | Framework principal |
 | [React](https://react.dev) | 19.2.3 | Biblioteca de UI |
 | [TypeScript](https://www.typescriptlang.org) | ^5.8.3 | Tipagem estática |
@@ -51,11 +51,7 @@ Antes de começar, você vai precisar ter instalado na sua máquina:
 ### 1. Clone o repositório
 
 ```sh
-<<<<<<< HEAD
-git clone https://github.com/seu-usuario/QRCodeGenerator.git
-=======
 git clone https://github.com/Am4raIl/QRCodeGenerator.git
->>>>>>> 179321ebedb4125409b9021f3b50a83f4438b64e
 cd QRCodeGenerator
 ```
 
@@ -96,17 +92,17 @@ npm run ios
 Na primeira vez que rodar no iOS, instale também as dependências nativas:
 
 ```sh
-bundle install       # instala o CocoaPods (via Ruby)
-bundle exec pod install   # instala as pods do projeto
+bundle install
+bundle exec pod install
 ```
 
-> Você também pode compilar e executar direto pelo **Android Studio** ou **Xcode**.
+> Você também pode compilar e executar diretamente pelo **Android Studio** ou **Xcode**.
 
 ---
 
 ## 🧱 Estrutura do projeto
 
-```
+```text
 QRCodeGenerator/
 ├── android/                 # Código nativo Android
 ├── ios/                     # Código nativo iOS
@@ -126,7 +122,7 @@ QRCodeGenerator/
 ### Principais arquivos
 
 | Arquivo | Descrição |
-|---------|-----------|
+|---|---|
 | `App.tsx` | Toda a lógica e interface do app: campo de texto, geração do QR e tema |
 | `__tests__/App.test.tsx` | Teste que garante que o app renderiza corretamente |
 | `android/` | Configuração nativa para Android (Gradle, manifest, etc.) |
@@ -137,7 +133,7 @@ QRCodeGenerator/
 ## 📜 Scripts disponíveis
 
 | Comando | Descrição |
-|---------|-----------|
+|---|---|
 | `npm start` | Inicia o servidor Metro |
 | `npm run android` | Compila e executa no Android |
 | `npm run ios` | Compila e executa no iOS |
@@ -146,7 +142,6 @@ QRCodeGenerator/
 
 ---
 
-<<<<<<< HEAD
 ## 🧪 Testes
 
 O projeto usa [Jest](https://jestjs.io) junto com o preset oficial do React Native.
@@ -164,8 +159,6 @@ npm test -- --watch
 ```
 
 ---
-=======
->>>>>>> 179321ebedb4125409b9021f3b50a83f4438b64e
 
 ## 📄 Licença
 
@@ -173,10 +166,4 @@ Este projeto está sob a licença **MIT**. Veja o arquivo `LICENSE` para mais de
 
 ---
 
-<p align="center">
-<<<<<<< HEAD
-  Desenvolvido com 💜 usando React Native
-=======
-  Desenvolvido por Felipe usando React Native
->>>>>>> 179321ebedb4125409b9021f3b50a83f4438b64e
-</p>
+Desenvolvido por Felipe Utilizando React Native
