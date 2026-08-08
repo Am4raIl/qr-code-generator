@@ -1,97 +1,171 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📱 QRCodeGenerator
 
-# Getting Started
+Aplicativo **mobile** para gerar **QR Codes** em tempo real, construído com **React Native** e **TypeScript**.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+Digite um texto ou link e veja o QR Code sendo gerado instantaneamente na tela. Interface limpa, moderna e com suporte a **tema claro e escuro**, acompanhando automaticamente a preferência do sistema.
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## ✨ Funcionalidades
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- ⚡ **Geração em tempo real** — o QR Code é renderizado a cada tecla digitada
+- 🔗 Suporte a **texto e links** (URLs, Wi-Fi, e-mail, etc.)
+- 🌙 **Tema claro/escuro** automático via `useColorScheme()`
+- ✂️ Botão para **limpar o campo** rapidamente
+- 📐 Layout responsivo que se adapta a diferentes tamanhos de tela
+- 🧼 Componentes com suporte a *safe area* (notch e gestos)
+
+---
+
+## 🛠️ Tecnologias
+
+| Tecnologia | Versão | Uso |
+|------------|--------|-----|
+| [React Native](https://reactnative.dev) | 0.86.2 | Framework principal |
+| [React](https://react.dev) | 19.2.3 | Biblioteca de UI |
+| [TypeScript](https://www.typescriptlang.org) | ^5.8.3 | Tipagem estática |
+| [react-native-qrcode-svg](https://github.com/awesomejerry/react-native-qrcode-svg) | ^6.3.21 | Geração do QR Code |
+| [react-native-svg](https://github.com/software-mansion/react-native-svg) | ^15.15.5 | Renderização vetorial do QR |
+| [react-native-safe-area-context](https://github.com/th3rdwave/react-native-safe-area-context) | ^5.5.2 | Áreas seguras |
+| [Jest](https://jestjs.io) | ^29.6.3 | Testes unitários |
+
+---
+
+## 📋 Pré-requisitos
+
+Antes de começar, você vai precisar ter instalado na sua máquina:
+
+- **Node.js** versão `>= 22.11.0`
+- **npm** ou **Yarn** (gerenciador de pacotes)
+- Um ambiente de desenvolvimento para **Android** e/ou **iOS**:
+  - **Android**: [Android Studio](https://developer.android.com/studio) com um emulador configurado (ou um dispositivo físico com depuração USB habilitada)
+  - **iOS** (apenas macOS): **Xcode** com um simulador configurado
+- **CocoaPods** (apenas iOS) — para gerenciar as dependências nativas
+
+> Siga o guia oficial [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) do React Native para configurar seu ambiente corretamente.
+
+---
+
+## 🚀 Como rodar o projeto
+
+### 1. Clone o repositório
 
 ```sh
-# Using npm
+git clone https://github.com/seu-usuario/QRCodeGenerator.git
+cd QRCodeGenerator
+```
+
+### 2. Instale as dependências
+
+```sh
+npm install
+```
+
+> Se preferir usar **Yarn**: `yarn install`
+
+### 3. Inicie o Metro
+
+O [Metro](https://facebook.github.io/metro/) é o *bundler* JavaScript do React Native:
+
+```sh
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+> Opcional: `npm start -- --reset-cache` caso enfrente problemas de cache.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### 4. Rode o aplicativo
 
-### Android
+Abra **outro terminal** na raiz do projeto e escolha a plataforma:
+
+#### Android
 
 ```sh
-# Using npm
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+#### iOS (apenas macOS)
 
 ```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Na primeira vez que rodar no iOS, instale também as dependências nativas:
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```sh
+bundle install       # instala o CocoaPods (via Ruby)
+bundle exec pod install   # instala as pods do projeto
+```
 
-## Step 3: Modify your app
+> Você também pode compilar e executar direto pelo **Android Studio** ou **Xcode**.
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 🧱 Estrutura do projeto
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+```
+QRCodeGenerator/
+├── android/                 # Código nativo Android
+├── ios/                     # Código nativo iOS
+├── __tests__/               # Testes unitários
+│   └── App.test.tsx         # Teste de renderização do App
+├── App.tsx                  # Componente principal do aplicativo
+├── index.js                 # Ponto de entrada da aplicação
+├── jest.config.js           # Configuração do Jest
+├── jest.setup.js            # Setup dos testes
+├── package.json             # Dependências e scripts
+├── tsconfig.json            # Configuração do TypeScript
+├── .eslintrc.js             # Configuração do ESLint
+├── .prettierrc.js           # Configuração do Prettier
+└── app.json                 # Metadados do aplicativo
+```
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### Principais arquivos
 
-## Congratulations! :tada:
+| Arquivo | Descrição |
+|---------|-----------|
+| `App.tsx` | Toda a lógica e interface do app: campo de texto, geração do QR e tema |
+| `__tests__/App.test.tsx` | Teste que garante que o app renderiza corretamente |
+| `android/` | Configuração nativa para Android (Gradle, manifest, etc.) |
+| `ios/` | Configuração nativa para iOS (Xcode, Info.plist, etc.) |
 
-You've successfully run and modified your React Native App. :partying_face:
+---
 
-### Now what?
+## 📜 Scripts disponíveis
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+| Comando | Descrição |
+|---------|-----------|
+| `npm start` | Inicia o servidor Metro |
+| `npm run android` | Compila e executa no Android |
+| `npm run ios` | Compila e executa no iOS |
+| `npm test` | Executa os testes com Jest |
+| `npm run lint` | Executa o ESLint no projeto |
 
-# Troubleshooting
+---
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 🧪 Testes
 
-# Learn More
+O projeto usa [Jest](https://jestjs.io) junto com o preset oficial do React Native.
 
-To learn more about React Native, take a look at the following resources:
+Para rodar os testes:
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+```sh
+npm test
+```
+
+Para rodar com observação contínua de mudanças:
+
+```sh
+npm test -- --watch
+```
+
+---
+
+## 📄 Licença
+
+Este projeto está sob a licença **MIT**. Veja o arquivo `LICENSE` para mais detalhes.
+
+---
+
+<p align="center">
+  Desenvolvido com 💜 usando React Native
+</p>

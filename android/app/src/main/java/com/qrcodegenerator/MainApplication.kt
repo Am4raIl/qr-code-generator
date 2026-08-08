@@ -1,4 +1,4 @@
-package com.meuapp
+package com.qrcodegenerator
 
 import android.app.Application
 import com.facebook.react.PackageList
